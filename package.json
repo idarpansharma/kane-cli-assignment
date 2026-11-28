@@ -1,0 +1,17 @@
+{
+  "name": "kane-cli-workspace",
+  "version": "1.0.0",
+  "description": "TestMu AI Kane CLI E2E Test Automation Workspace",
+  "private": true,
+  "scripts": {
+    "login": "kane-cli login --oauth",
+    "whoami": "kane-cli whoami",
+    "config": "kane-cli config show",
+    "tui": "kane-cli",
+    "test:list": "kane-cli testmd list",
+    "test:smoke": "kane-cli testmd run tests/smoke_test.md",
+    "test:playground": "kane-cli testmd run tests/playground_test.md",
+    "test:inline": "kane-cli run \"Go to https://example.com and verify the page title is Example Domain\"",
+    "export:smoke": "kane-cli testmd export tests/smoke_test.md"
+  }
+}
