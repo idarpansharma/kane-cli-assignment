@@ -1,84 +1,53 @@
-# Kane CLI Workspace (TestMu AI)
+# Kane CLI — Scenario 1: Drive a Flow with Dynamic Values
 
-Yeh project folder **Kane CLI (`kane-cli`)** ke end-to-end (E2E) browser aur mobile test automation ke liye setup kiya gaya hai.
+This repository contains the end-to-end browser automation solution for **Scenario 1: Drive a Flow with Dynamic Values** using **TestMu AI Kane CLI (`@testmuai/kane-cli`)**.
 
-## Folder Structure
+---
+
+## Scenario 1 Implementation ([tests/scenario1_dynamic_values_test.md](tests/scenario1_dynamic_values_test.md))
+
+| Step | Requirement | Implementation |
+| :--- | :--- | :--- |
+| **1 \| Open the Playground** | Go to `https://kaneai-playground.lambdatest.io` | Navigates to the playground URL and verifies initial page load. |
+| **2 \| Complete the Walkthrough** | Finish all 5 steps of *"Lets Automate a Flow using Natural language"* | 1. Toggles **Enable Notification** On<br>2. Selects **Safari** under *Choose Environment*<br>3. Switches to **Mobile App** tab<br>4. Fills Email & Password using dynamic runtime variables (`{{smart.random_email}}`, `{{smart.random_string_8}}`) and clicks **Submit**<br>5. Reaches the **Done** completion screen |
+| **3 \| Capture a Runtime Value** | Store a runtime value in a variable without hardcoding | Uses `Store the main completion message displayed on the screen as 'completion_message'` |
+| **4 \| Reuse and Validate** | Reuse the stored value in a later step and validate it | Re-navigates to Step 4 (*Fill Form*), enters `the stored completion_message value` into the Email field, verifies the input value matches, submits, and validates the final completion message matches `the stored completion_message value` |
+| **5 \| Mix Assertion Methods** | Use multiple assertion methods (URL, Title, Visual, etc.) | Combines **URL** (`URL contains ...`), **Title** (`page title contains ...`), **Visual** (heading, completion message, footer visibility), **Textual/DOM** (`placeholder` & input `.value`), and **DevTools Console** (`no console errors`) |
+
+---
+
+## Quick Start
+
+### 1. Run the Scenario 1 Test
+```bash
+kane-cli testmd run tests/scenario1_dynamic_values_test.md
+```
+
+### 2. Run in Agent Mode (NDJSON output)
+```bash
+kane-cli testmd run tests/scenario1_dynamic_values_test.md --agent
+```
+
+### 3. View Evidence Pack (Screenshots, Console & Network Logs)
+```bash
+kane-cli evidence serve .testmuai/evidence/*.evidence
+```
+
+### 4. Check Test Status
+```bash
+kane-cli testmd status tests/scenario1_dynamic_values_test.md
+```
+
+---
+
+## Repository Structure
 
 ```text
-kane-cli-workspace/
-├── package.json              # Quick helper scripts for running Kane CLI commands
-├── README.md                 # Setup & usage instructions
-├── .gitignore                # Ignores evidence packs and local output folders
+├── AGENTS.md                                  # AI coding agent guidelines for Kane CLI
+├── README.md                                  # Project documentation & Scenario 1 mapping
+├── package.json                               # Helper npm scripts
 └── tests/
-    ├── smoke_test.md         # Sample Markdown E2E test for example.com
-    └── playground_test.md    # Sample Markdown E2E test for KaneAI Playground
-```
-
----
-
-## 1. Authentication (First-Time Login)
-
-Tests run karne se pehle apne terminal mein ek baar TestMu AI account se login karein:
-
-### Option A: Browser Login (OAuth - Recommended)
-```bash
-npm run login
-# Ya direct:
-kane-cli login --oauth
-```
-
-### Option B: Username & Access Key Login
-```bash
-kane-cli login --username "YOUR_LT_USERNAME" --access-key "YOUR_LT_ACCESS_KEY"
-```
-
-Login status check karne ke liye:
-```bash
-npm run whoami
-```
-
----
-
-## 2. Running Tests
-
-### A. Markdown Tests (`*_test.md`) Run Karna
-Project mein available sare `*_test.md` tests dekhne ke liye:
-```bash
-npm run test:list
-```
-
-Smoke test run karne ke liye:
-```bash
-npm run test:smoke
-# Ya direct:
-kane-cli testmd run tests/smoke_test.md
-```
-
-### B. Direct Natural-Language Prompt Run Karna
-```bash
-npm run test:inline
-# Ya custom prompt:
-kane-cli run "Go to https://example.com and verify the heading says Example Domain"
-```
-
-### C. Interactive Mode (TUI)
-```bash
-npm run tui
-```
-
-### D. Playwright Code Mein Export Karna
-Apne `*_test.md` ko standalone Playwright script mein convert karne ke liye:
-```bash
-npm run export:smoke
-```
-
----
-
-## 3. AI Coding Agent Skill Install Karna (Optional)
-
-Agar aap Claude Code, Gemini CLI, ya Codex CLI mein Kane CLI skill install karna chahte hain:
-```bash
-kane-cli install gemini
-kane-cli install claude
-kane-cli install codex
+    ├── scenario1_dynamic_values_test.md       # Scenario 1 E2E test specification
+    ├── playground_test.md                     # Playground smoke test
+    └── smoke_test.md                          # Example.com smoke test
 ```
